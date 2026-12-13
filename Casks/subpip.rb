@@ -11,15 +11,15 @@ cask "subpip" do
 
   # SubPIP updates itself (Sparkle) once it is activated with a licence key
   auto_updates true
-  depends_on macos: ">= :sequoia"
+  depends_on macos: :sequoia
 
   app "SubPIP.app"
 
   # SubPIP is signed with its developer's own certificate and isn't sold through the App Store,
   # so macOS can't check it with Apple. Homebrew just checked the download against the fingerprint
   # above; this lets SubPIP open the first time without Privacy & Security › Open Anyway.
-  postflight do
-    system_command "/usr/bin/xattr", args: ["-dr", "com.apple.quarantine", "#{appdir}/SubPIP.app"]
+  postflight_steps do
+    run "/usr/bin/xattr", args: ["-dr", "com.apple.quarantine", "{{appdir}}/SubPIP.app"], must_succeed: false
   end
 
   uninstall quit: "online.subpip.mac"
