@@ -1,8 +1,8 @@
 # SubPIP for Mac, for Homebrew: brew install --cask tmonga2208/subpip/subpip
 # Written by the subpip-mac build for each release (Homebrew/Casks/subpip.rb.template); don't edit by hand.
 cask "subpip" do
-  version "0.6.1"
-  sha256 "5731f22bc668b190afbd91378fce8b6432185fa7abac74193c3e085d4ac89c19"
+  version "0.6.2"
+  sha256 "58aa947af664e5b43a2320a9d15f3fec9e91e053e51d3d9b598dbeec56934669"
 
   url "https://subpip.online/download/mac/v/#{version}"
   name "SubPIP for Mac"
